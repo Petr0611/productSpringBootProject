@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <!-- 1. Создаём таблицу category -->
+    <changeSet id="create.table.category" author="author1">
+        <createTable tableName="category">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="category_name" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- 2. Создаём таблицу products -->
+    <changeSet id="create.table.products" author="author1">
+        <createTable tableName="products">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_id" type="INT"/>
+        </createTable>
+    </changeSet>
+
+    <!-- 3. Добавляем внешний ключ на category из products -->
+    <changeSet id="add.fk.products.category" author="author1">
+        <addForeignKeyConstraint
+                constraintName="fk_products_category"
+                baseTableName="products"
+                baseColumnNames="category_id"
+                referencedTableName="category"
+                referencedColumnNames="id"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <!-- 4. Вставляем данные в category -->
+    <changeSet id="insert.data.category" author="author1">
+        <insert tableName="category">
+            <column name="category_name" value="Meat"/>
+        </insert>
+        <insert tableName="category">
+            <column name="category_name" value="Dairy"/>
+        </insert>
+        <insert tableName="category">
+            <column name="category_name" value="Vegetable"/>
+        </insert>
+    </changeSet>
+
+    <!-- 5. Вставляем продукты с category_id (предполагаем, что 1=Meat, 2=Dairy, 3=Vegetable) -->
+    <changeSet id="insert.data.products" author="author1">
+        <insert tableName="products">
+            <column name="name" value="Chicken"/>
+            <column name="price" value="7.99"/>
+            <column name="category_id" value="1"/>
+        </insert>
+        <insert tableName="products">
+            <column name="name" value="Milk"/>
+            <column name="price" value="2.49"/>
+            <column name="category_id" value="2"/>
+        </insert>
+        <insert tableName="products">
+            <column name="name" value="Tomato"/>
+            <column name="price" value="1.29"/>
+            <column name="category_id" value="3"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
+
+
+
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+        <!--<databaseChangeLog-->
+        <!--        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"-->
+        <!--        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"-->
+        <!--        xsi:schemaLocation="-->
+        <!--        http://www.liquibase.org/xml/ns/dbchangelog-->
+        <!--        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">-->
+
+
+        <!--    -->
+        <!--    <changeSet id="create.table.category" author="author2">-->
+        <!--        <createTable tableName="category">-->
+        <!--            <column name="id" type="INT" autoIncrement="true">-->
+        <!--                <constraints primaryKey="true"/>-->
+        <!--            </column>-->
+        <!--            <column name="category_name" type="varchar(255)"/>-->
+        <!--        </createTable>-->
+
+        <!--    </changeSet>-->
+
+        <!--    <changeSet id="create.table.products" author="author1">-->
+        <!--        <createTable tableName="products">-->
+        <!--            <column name="id" type="INT" autoIncrement="true">-->
+        <!--                <constraints primaryKey="true" />-->
+        <!--            </column>-->
+        <!--            <column name="name" type="VARCHAR(255)"/>-->
+        <!--            <column name="price" type="double"/>-->
+        <!--        </createTable>-->
+        <!--        <addForeignKeyConstraint baseTableName="category" baseColumnNames="name" constraintName="fk_category_name"-->
+        <!--                                 referencedTableName="products"-->
+        <!--                                 referencedColumnNames="id"/>-->
+        <!--    </changeSet>-->
+
+        <!--    <changeSet id="insert.data.products" author="author1">-->
+        <!--        <insert tableName="products">-->
+        <!--            <column name="productname" value="Milk"/>-->
+        <!--        </insert>-->
+        <!--        <insert tableName="products">-->
+        <!--            <column name="productname" value="Meat"/>-->
+        <!--        </insert>-->
+        <!--    </changeSet>-->
+        <!--    -->
+        <!--    -->
+        <!--    <changeSet id="insert.data.category" author="author2">-->
+        <!--        <insert tableName="category">-->
+        <!--            <column name="category_name" value="Meat"/>-->
+        <!--            <column name="product_name" value="Chicken"/>-->
+        <!--        </insert>-->
+        <!--    </changeSet>-->
+
+        <!--</databaseChangeLog>-->
